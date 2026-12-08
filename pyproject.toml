@@ -1,0 +1,44 @@
+[project]
+name = "timski"
+version = "0.1.0"
+description = "Add your description here"
+authors = [
+    { name = "Blagoja0123", email = "blagoja01234@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "jupyterlab>=4.6.6",
+    "matplotlib>=3.11.2",
+    "pandas>=3.1.1",
+]
+
+[project.optional-dependencies]
+# streaming diarization (python -m timski.realtime): pyannote + sherpa-onnx backends, live mic
+realtime = [
+    "numpy",
+    "scipy",
+    "soundfile",
+    "sounddevice",
+    "rich",
+    "onnxruntime",
+    "sherpa-onnx",
+    "pyannote.audio>=4.1",
+]
+# NVIDIA Streaming Sortformer backend. Install into its own venv (.venv-nemo) with CUDA torch, see README
+nemo = [
+    "nemo_toolkit[asr]",
+    "numpy",
+    "scipy",
+    "soundfile",
+    "sounddevice",
+    "rich",
+    "pyannote.metrics",
+]
+
+[project.scripts]
+timski = "timski:main"
+timski-rt = "timski.realtime.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.13.1,<0.14.0"]
+build-backend = "uv_build"

@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+
+.venv/
+.venv-nemo/
+
+.ipynb_checkpoints/
+
+.idea/
+
+models/
+diarization_out/
